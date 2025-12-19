@@ -35,3 +35,33 @@ eksctl create iamserviceaccount \
 --approve
 
 ```
+
+### Install drivers
+
+install helm
+
+```
+curl -fsSL -o get_helm.sh https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4
+chmod 700 get_helm.sh
+./get_helm.sh
+
+```
+Add EKS chart repo
+
+```
+helm repo add eks https://aws.github.io/eks-charts
+
+```
+
+install Load balancer controller
+
+```
+helm install aws-load-balancer-controller eks/aws-load-balancer-controller -n kube-system --set clusterName=roboshop-dev --set serviceAccount.create=false --set serviceAccount.name=aws-load-balancer-controller
+
+```
+check drivers are running
+
+```
+kubectl get pods -n kube-system
+
+```
