@@ -47,7 +47,7 @@ metadata:
   name: app2
   annotations:
     alb.ingress.kubernetes.io/listen-ports:   '[{"HTTPS": 443}]'
-    alb.ingress.kubernetes.io/certificate-arn:
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-east-1:517542309828:certificate/6e58e036-d0ca-40bf-bae0-56c38bf03438
 spec:
   rules:
   - host: "app2.daws86.fun"
