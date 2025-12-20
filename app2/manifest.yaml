@@ -1,0 +1,75 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app2
+  # these are replica set labels
+  labels:
+    purpose: ingress-demo
+    project: roboshop
+    app: app2
+spec:
+  replicas: 2
+  selector:
+    # these labels are used to select pods
+    matchLabels:
+      purpose: ingress-demo
+      project: roboshop
+      app: app2
+  # pod definition
+  template:
+    metadata:
+      labels:
+        purpose: ingress-demo
+        project: roboshop
+        app: app2
+    spec:
+      containers:
+      - name: nginx
+        image: ravisankar666/app1:v1
+---
+apiVersion: v1
+kind: Service
+metadata:
+   name: app2
+spec: 
+  selector:
+        purpose: ingress-demo
+        project: roboshop
+        app: app2
+  ports:
+   - protocol: TCP
+     port: 80 # service port
+     targetPort: 80  #. container port
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app2
+  annotations:
+    alb.ingress.kubernetes.io/listen-ports:   '[{"HTTPS": 443}]'
+    alb.ingress.kubernetes.io/certificate-arn:
+spec:
+  rules:
+  - host: "app2.daws86.fun"
+    http:
+      paths:
+      - pathType: Prefix
+        path: "/"
+        backend:
+          service:
+            name: app2
+            port:
+              number: 80
+  # - host: "*.foo.com"
+  #   http:
+  #     paths:
+  #     - pathType: Prefix
+  #       path: "/foo"
+  #       backend:
+  #         service:
+  #           name: service2
+  #           port:
+  #             number: 80
+
+
+
