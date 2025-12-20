@@ -48,7 +48,12 @@ metadata:
   annotations:
     alb.ingress.kubernetes.io/listen-ports:   '[{"HTTPS": 443}]'
     alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-east-1:517542309828:certificate/6e58e036-d0ca-40bf-bae0-56c38bf03438
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/tags: Environment=dev,Project=roboshop
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/group.name: roboshop
 spec:
+  ingressClassName: alb
   rules:
   - host: "app1.daws86.fun"
     http:
